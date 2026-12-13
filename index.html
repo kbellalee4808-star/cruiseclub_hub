@@ -492,6 +492,13 @@ button[disabled]{opacity:.6;cursor:default}
       /* 🛡️ 여행자보험 가입 방법 카드 (여행 준비하기 두 번째) */
       (function(){var c=el("a","card",'<div class="card-icon blue">🛡️</div><div class="card-body"><div class="card-title">여행자보험 가입 방법</div><div class="card-desc">카카오톡에서 바로 가입 · 꼭 출발 전에</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
         c.href="insurance/";c.style.touchAction="manipulation";var tp=G.trip.lastChild;tp.insertBefore(c,tp.children[1]||null)})();
+      /* 🔗 추천링크 만들기 · 🎮 보너스 게임 카드 (파트너 활동 맨 위) */
+      (function(){var box=el("div","cards");
+        var r=el("a","card",'<div class="card-icon blue">🔗</div><div class="card-body"><div class="card-title">내 추천링크 만들기</div><div class="card-desc">파트너가 되면 가장 먼저 · 사진으로 5분이면 끝</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
+        r.href="https://kbellalee4808-star.github.io/reflink/";r.style.touchAction="manipulation";
+        var g=el("a","card",'<div class="card-icon blue">🎮</div><div class="card-body"><div class="card-title">내 링크로 가입하면? 보너스 게임</div><div class="card-desc">가족을 배에 태우며 추천링크 보너스를 한 장면씩</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
+        g.href="https://kbellalee4808-star.github.io/reflink/game/";g.style.touchAction="manipulation";
+        box.appendChild(r);box.appendChild(g);views.partner.insertBefore(box,views.partner.children[1]||null)})();
       ["book","trip","manage"].forEach(function(k){var p=G[k].lastChild,w=el("div","cards");while(p.firstChild)w.appendChild(p.firstChild);p.appendChild(w)});
     
       /* 신규 멤버 체크리스트 (이 기기에 저장) */
@@ -539,6 +546,7 @@ button[disabled]{opacity:.6;cursor:default}
           +'<h4>💰 수익 구조 4가지</h4><ul><li><b>신규 회원 커미션</b> — 내 링크로 가입한 분 매출의 10% (3명 이상부터 비율이 올라가요)</li><li><b>매달 반복되는 구독 수익</b> — 회원 구독료의 5%를 계속 받아요</li><li><b>랭크 보너스</b> — 랭크가 오를 때마다 총 매출의 10% 추가</li><li><b>팀 보너스</b> — 한 달 팀 신규 매출 $30,000 달성 시 30%까지</li></ul>'
           +'<p class="note">수입을 보장하지 않으며, 실제 보상은 정책에 따라 달라질 수 있어요.</p>'
           +'<a class="more" href="https://kbellalee4808-star.github.io/2nd/" target="_blank" rel="noopener">더 자세히 보기 (파트너 안내 페이지) ›</a>'
+          +'<a class="more" href="https://kbellalee4808-star.github.io/reflink/game/" target="_blank" rel="noopener">🎮 보너스 게임으로 보기 ›</a>'
       };
       var VID={xOodUATanks:["membership","크루즈 멤버십 안내"],jBTDko0oHo8:["membership","멤버십 알아보기"],"1DuMiQ7ff8g":["partnership","파트너십 알아보기"]};
       function yid2(u){var m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);return m?m[1]:null}
