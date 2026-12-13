@@ -498,7 +498,9 @@ button[disabled]{opacity:.6;cursor:default}
         r.href="https://kbellalee4808-star.github.io/reflink/";r.style.touchAction="manipulation";
         var g=el("a","card",'<div class="card-icon blue">🎮</div><div class="card-body"><div class="card-title">내 링크로 가입하면? 보너스 게임</div><div class="card-desc">가족을 배에 태우며 추천링크 보너스를 한 장면씩</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
         g.href="https://kbellalee4808-star.github.io/reflink/game/";g.style.touchAction="manipulation";
-        box.appendChild(r);box.appendChild(g);views.partner.insertBefore(box,views.partner.children[1]||null)})();
+        var j=el("a","card",'<div class="card-icon blue">🇯🇵</div><div class="card-body"><div class="card-title">日本語版 · 紹介リンクの作り方</div><div class="card-desc">일본 파트너용 · 보너스 게임(日本語)도 연결돼 있어요</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
+        j.href="https://kbellalee4808-star.github.io/reflink/ja/";j.style.touchAction="manipulation";
+        box.appendChild(r);box.appendChild(g);box.appendChild(j);views.partner.insertBefore(box,views.partner.children[1]||null)})();
       ["book","trip","manage"].forEach(function(k){var p=G[k].lastChild,w=el("div","cards");while(p.firstChild)w.appendChild(p.firstChild);p.appendChild(w)});
     
       /* 신규 멤버 체크리스트 (이 기기에 저장) */
