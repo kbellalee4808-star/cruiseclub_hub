@@ -469,6 +469,37 @@
       </div></div>
     </div>
 
+    <div class="faq-item">
+      <button type="button" class="faq-q" onclick="toggleFaq(this)" style="touch-action:manipulation;">
+        <span class="faq-q-text">MSC 크루즈 웹체크인은 어디서 하나요?</span>
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">
+        <strong>🚢 멤버십으로 예약한 MSC 크루즈는 아래 페이지에서 해요</strong><br><br>
+        <a href="https://www.msccruises.com/int/manage-booking/web-check-in" target="_blank" rel="noopener" style="display:block;text-align:center;background:var(--gold);color:#0a1628;font-size:15px;font-weight:800;text-decoration:none;border-radius:12px;padding:14px;margin-bottom:14px;">MSC 웹체크인 하러 가기 ›</a>
+        <div style="background:rgba(72,202,228,0.08);border-left:3px solid var(--aqua);border-radius:0 10px 10px 0;padding:11px 14px;font-size:13px;color:rgba(255,255,255,0.75);line-height:1.8;margin-bottom:18px;">
+          💡 <b style="color:#fff;">예약 영수증에서도 바로 갈 수 있어요</b><br>멤버십 사이트 로그인 → <b style="color:var(--aqua);">크루즈 예약</b> → <b style="color:var(--aqua);">영수증</b> → 2페이지 가운데 <b style="color:var(--aqua);">「체크인하려면 여기를 클릭하십시오」</b> 누르기
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:12px;background:rgba(42,157,143,0.1);border:1px solid rgba(42,157,143,0.28);border-radius:12px;padding:12px 14px;">
+            <div style="flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#0a1628;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;">1</div>
+            <div style="flex:1;"><div style="font-size:13.5px;font-weight:700;color:#fff;">예약번호와 영문 이름 입력</div><div style="font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.6;margin-top:2px;">영수증 제일 위 표의 <b style="color:#fff;">「예약 번호」</b>를 넣어요. 이름은 예약할 때 쓴 영문 그대로예요</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;background:rgba(42,157,143,0.1);border:1px solid rgba(42,157,143,0.28);border-radius:12px;padding:12px 14px;">
+            <div style="flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#0a1628;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;">2</div>
+            <div style="flex:1;"><div style="font-size:13.5px;font-weight:700;color:#fff;">함께 타는 분 정보 입력</div><div style="font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.6;margin-top:2px;">같은 객실 모든 분의 정보를 <b style="color:#fff;">여권과 똑같이</b> 적어요</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;background:rgba(42,157,143,0.1);border:1px solid rgba(42,157,143,0.28);border-radius:12px;padding:12px 14px;">
+            <div style="flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:#0a1628;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;">3</div>
+            <div style="flex:1;"><div style="font-size:13.5px;font-weight:700;color:#fff;">이티켓(E-ticket) 저장</div><div style="font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.6;margin-top:2px;">승선할 때 필요해요. 짐에 붙이는 수하물 태그도 들어 있어요</div></div>
+          </div>
+        </div>
+        <div style="background:rgba(255,180,80,0.1);border-left:3px solid #f0a83c;border-radius:0 10px 10px 0;padding:11px 14px;font-size:12.5px;color:rgba(255,255,255,0.72);line-height:1.7;">
+          ⏰ 예약이 확정된 뒤부터 <b style="color:#f5c06a;">출발 2일 전까지</b> 할 수 있어요. 미리 해두면 마음이 편해요.
+        </div>
+      </div></div>
+    </div>
+
     <div style="font-size:10px;font-weight:700;color:var(--aqua);letter-spacing:1.6px;margin:20px 0 10px;padding:0 2px;">계정 · 로그인</div>
     <div class="faq-item" style="width:100%;box-sizing:border-box;">
       <button type="button" class="faq-q" onclick="toggleFaq(this)" style="touch-action:manipulation;">
@@ -880,9 +911,9 @@
 </div>
 <script>
 (function(){
-  var SLUG={'선물상자 50리워드는 어떻게 받나요?':'gift','KYC(본인 확인)는 어떻게 하나요?':'kyc','멤버십 코드는 어떻게 생성하나요?':'code','구독 변경 · 보안 · 언어 설정은 어디서 하나요?':'settings','2단계 인증은 어떻게 설정하나요?':'2fa','휴대폰을 바꿨어요 (인증 앱이 안 돼요)':'newphone','수익금은 어떻게 출금하나요? (인페이, 페이퀴커)':'withdraw','페이퀴커(PayQuicker)는 어떻게 등록하나요?':'payquicker','자동결제 카드는 어떻게 등록하나요?':'card','로그인이 안 돼요 / 오류가 나요':'login','지원요청은 어떻게 보내나요?':'support','리워드 보호(Re paid)란 무엇인가요?':'repaid','프로필 사진은 어떻게 변경하나요?':'photo','인쇄물 인쇄시 어떻게 하나요?':'print','미납이 발생했을 때 어떻게 하나요?':'unpaid','가입 시 필요서류가 뭔가요?':'join','이름(영문)이 여권과 달라요 · 이름 변경신청':'name','멤버십 환불은 어떻게 하나요?':'refund','언제부터 예약할 수 있나요?':'when','선결제는 무엇인가요?':'prepay'};
+  var SLUG={'선물상자 50리워드는 어떻게 받나요?':'gift','KYC(본인 확인)는 어떻게 하나요?':'kyc','멤버십 코드는 어떻게 생성하나요?':'code','구독 변경 · 보안 · 언어 설정은 어디서 하나요?':'settings','2단계 인증은 어떻게 설정하나요?':'2fa','휴대폰을 바꿨어요 (인증 앱이 안 돼요)':'newphone','수익금은 어떻게 출금하나요? (인페이, 페이퀴커)':'withdraw','페이퀴커(PayQuicker)는 어떻게 등록하나요?':'payquicker','자동결제 카드는 어떻게 등록하나요?':'card','로그인이 안 돼요 / 오류가 나요':'login','지원요청은 어떻게 보내나요?':'support','리워드 보호(Re paid)란 무엇인가요?':'repaid','프로필 사진은 어떻게 변경하나요?':'photo','인쇄물 인쇄시 어떻게 하나요?':'print','미납이 발생했을 때 어떻게 하나요?':'unpaid','가입 시 필요서류가 뭔가요?':'join','이름(영문)이 여권과 달라요 · 이름 변경신청':'name','멤버십 환불은 어떻게 하나요?':'refund','언제부터 예약할 수 있나요?':'when','선결제는 무엇인가요?':'prepay','MSC 크루즈 웹체크인은 어디서 하나요?':'msc'};
   /* 검색 보조어: 질문에 없는 말로 찾아도 나오게 */
-  var EXTRA={join:'서류 신청 가입방법 준비물',gift:'선물 리워드 보너스 50',kyc:'본인인증 신분증 여권 인증',code:'코드 추천 링크',settings:'설정 언어 보안 구독 변경 해지 다운그레이드',
+  var EXTRA={msc:'msc 엠에스씨 웹체크인 온라인 체크인 web check-in 이티켓 티켓 수하물 태그 승선 영수증 예약',join:'서류 신청 가입방법 준비물',gift:'선물 리워드 보너스 50',kyc:'본인인증 신분증 여권 인증',code:'코드 추천 링크',settings:'설정 언어 보안 구독 변경 해지 다운그레이드',
     '2fa':'2단계 OTP 구글 인증앱 otp',newphone:'폰 교체 기기 변경 인증앱 휴대폰',withdraw:'출금 수익 돈 정산 인출 인페이 페이퀴커 영문주소 주소 변환 은행',payquicker:'페이퀴커 출금 카드 등록',card:'카드 결제 자동결제 등록 청구서',
     login:'로그인 비밀번호 오류 접속 안됨 안돼요',support:'문의 지원 티켓 고객센터',repaid:'리페이드 리워드 보호 미납',photo:'사진 프로필',print:'인쇄 명함 금박이네',unpaid:'미납 연체 결제 실패',when:'예약 언제 출발 90일 60일 30일 날짜 기간 리워드 50% 객실',prepay:'선결제 미리 결제 회차 1회차 2회차 예약 돈 먼저 적립',refund:'환불 취소 해지 탈퇴 14일 돈 돌려받기 환급 요청생성 보내기',name:'이름 변경 개명 수정 정정 여권 영문 철자 성 바꿈 닉네임 운전면허증 신분증 셀카 요청생성'};
   var items=[].slice.call(document.querySelectorAll('.faq-item'));
