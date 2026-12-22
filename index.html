@@ -227,6 +227,21 @@ button[disabled]{opacity:.6;cursor:default}
       function norm(t){return (t||"").toLowerCase().replace(/\s+/g,"")}
       function txt(el,sel){var e=el.querySelector(sel);return e?e.textContent.replace(/\s+/g," ").trim():""}
       function shown(el){return el.getClientRects().length>0}
+      /* 공개 자주 묻는 질문(faq.html)에만 있는 질문도 검색되게 — faq.html에 질문을 추가하면 자동으로 따라온다 */
+      var pub=[],pubOn=false;
+      function qkey(t){return norm(t).replace(/\(.*?\)/g,"").replace(/[?!.,·]/g,"")}
+      function loadPub(){
+        if(pubOn)return;pubOn=true;
+        fetch("faq.html",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+          var slug={},extra={},m,re=/'([^']+)':'([a-z0-9]+)'/g,a=h.indexOf("var SLUG={"),b=h.indexOf("var EXTRA={"),c=h.indexOf("};",b);
+          if(a>=0&&b>a){var sl=h.slice(a,b);while(m=re.exec(sl))slug[m[1]]=m[2];
+            var ex=h.slice(b+11,c),re2=/'?([a-z0-9]+)'?:'([^']*)'/g;while(m=re2.exec(ex))extra[m[1]]=m[2]}
+          var doc=new DOMParser().parseFromString(h,"text/html");
+          pub=[].map.call(doc.querySelectorAll(".faq-item"),function(f){var q=txt(f,".faq-q-text"),k=slug[q];
+            return {url:"faq.html"+(k?"#faq-"+k:""),kind:"질문",t:q,d:"",hay:norm(q+" "+(extra[k]||"")+" "+txt(f,".faq-a-inner"))}}).filter(function(o){return o.t});
+          if(inp.value.trim()&&!box.hidden)run();
+        }).catch(function(){pubOn=false});
+      }
       function index(){
         if(window.ccAllOn)ccAllOn(1);try{return index0()}finally{if(window.ccAllOn)ccAllOn(0)}}
       function index0(){
@@ -263,6 +278,8 @@ button[disabled]{opacity:.6;cursor:default}
           var d=box.querySelector&&box.querySelector("input[type=password],[class*='lock'] input,input[class*='lock'],input[id*='pw']")?"🔑 누르면 바로 비밀번호 입력":ctx.replace(t,"").trim();if(d.length>40)d=d.slice(0,40)+"…";
           out.push({el:box,kind:"안내",t:t,d:d,hay:norm(t+" "+ctx)});
         });
+        var have={};out.forEach(function(o){if(o.kind==="질문")have[qkey(o.t)]=1});
+        pub.forEach(function(o){if(!have[qkey(o.t)])out.push(o)});
         return out;
       }
       var waitT=null;
@@ -273,6 +290,7 @@ button[disabled]{opacity:.6;cursor:default}
           document.body.appendChild(n)}n.textContent=t;n.hidden=false;clearTimeout(n._t);n._t=setTimeout(function(){n.hidden=true},6000)}
       function go(it){
         inp.blur();box.hidden=true;
+        if(it.url){location.href=it.url;return}
         if(window.ccShowFor)ccShowFor(it.el);
         if(it.locked&&!shown(it.el)){
           var g=gate(it.el);
@@ -307,7 +325,7 @@ button[disabled]{opacity:.6;cursor:default}
         box.hidden=false;
       }
       box.addEventListener("click",function(e){var b=e.target.closest(".o");if(b)go(last[+b.getAttribute("data-i")])});
-      inp.addEventListener("input",run);inp.addEventListener("focus",run);
+      inp.addEventListener("input",function(){loadPub();run()});inp.addEventListener("focus",function(){loadPub();run()});
       inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&last[0]){e.preventDefault();go(last[0])}});
       x.onclick=function(){inp.value="";run();inp.focus()};
       /* 검색창 안에서 일어난 입력이 바깥(카드 클릭·단축키 처리)으로 새어 나가지 않게 */
