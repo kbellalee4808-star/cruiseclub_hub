@@ -529,16 +529,20 @@ button[disabled]{opacity:.6;cursor:default}
         var pc0=document.getElementById("partner-content"),pl=pc0&&pc0.querySelector(".cards");
         if(pc0)(pl||pc0).insertBefore(g,(pl||pc0).firstChild);
         views.partner.insertBefore(box,views.partner.children[1]||null)})();
-      /* 💎 계산기 카드: 이름 정리(날짜/금액) + 크루즈 총비용 계산기 추가 */
+      /* 🧮 계산기 카드: 처음 방문 = 총비용·가격 비교 / 이미 멤버 = 올 리워드·총비용 (날짜 계산기는 올 리워드 계산기 안의 버튼으로) */
       (function(){
-        var NEW=[[/^언제부터 예약/,"올 리워드 날짜 계산기","리워드만으로 예약 가능한 출발일 (270일 이후)"],[/^리워드 계산기/,"올 리워드 금액 계산기","내 리워드로 예약 가능한 크루즈 금액"]],amt=null;
-        [views.first,G.book].forEach(function(v){[].forEach.call(v.querySelectorAll("a.card"),function(a){NEW.forEach(function(x,i){
-          if(!x[0].test(ttl(a)))return;
-          a.querySelector(".card-title").textContent=x[1];var d=a.querySelector(".card-desc");if(d)d.textContent=x[2];
-          if(i===1&&v===G.book)amt=a})})});
-        var c=el("a","card",'<div class="card-icon blue">🧮</div><div class="card-body"><div class="card-title">크루즈 총비용 계산기</div><div class="card-desc">가입비부터 객실 요금까지 1인당 금액 (항공료 별도)</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
-        c.href="https://kbellalee4808-star.github.io/Cruise-Cal/";c.style.touchAction="manipulation";
-        if(amt)amt.parentNode.insertBefore(c,amt.nextSibling);else G.book.lastChild.insertBefore(c,G.book.lastChild.firstChild)})();
+        function find(v,re){return [].filter.call(v.querySelectorAll("a.card"),function(a){return re.test(ttl(a))})}
+        function set(a,t,d){if(t)a.querySelector(".card-title").textContent=t;var e=a.querySelector(".card-desc");if(e)e.textContent=d}
+        function total(){var c=el("a","card",'<div class="card-icon blue">🧮</div><div class="card-body"><div class="card-title">크루즈 총비용 계산기</div><div class="card-desc">"가입하고 가면 1인당 얼마 들까?" 궁금할 때</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
+          c.href="https://kbellalee4808-star.github.io/Cruise-Cal/";c.style.touchAction="manipulation";return c}
+        var F=views.first,B=G.book,rw=/^리워드 계산기/,dt=/^언제부터 예약/;
+        var spot=find(F,/가격 계산기/)[0]||find(F,rw)[0];
+        if(spot)spot.parentNode.insertBefore(total(),spot);
+        find(F,/가격 계산기/).forEach(function(a){set(a,null,"여행사 상품 가격과 비교해 보고 싶을 때")});
+        var r=find(B,rw)[0];
+        if(r){set(r,"올 리워드 계산기","모은 리워드만으로 갈 수 있는 크루즈가 궁금할 때");r.href="https://kbellalee4808-star.github.io/Reward_cal/";r.parentNode.insertBefore(total(),r.nextSibling)}
+        else B.lastChild.insertBefore(total(),B.lastChild.firstChild);
+        find(F,rw).concat(find(F,dt),find(B,dt)).forEach(function(a){a.remove()})})();
       ["book","trip","manage"].forEach(function(k){var p=G[k].lastChild,w=el("div","cards");while(p.firstChild)w.appendChild(p.firstChild);p.appendChild(w)});
     
       /* 신규 멤버 체크리스트 (이 기기에 저장) */
