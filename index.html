@@ -533,14 +533,14 @@ button[disabled]{opacity:.6;cursor:default}
       (function(){
         function find(v,re){return [].filter.call(v.querySelectorAll("a.card"),function(a){return re.test(ttl(a))})}
         function set(a,t,d){if(t)a.querySelector(".card-title").textContent=t;var e=a.querySelector(".card-desc");if(e)e.textContent=d}
-        function total(){var c=el("a","card",'<div class="card-icon blue">🧮</div><div class="card-body"><div class="card-title">크루즈 총비용 계산기</div><div class="card-desc">"가입하고 가면 1인당 얼마 들까?" 궁금할 때</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
+        function total(){var c=el("a","card",'<div class="card-icon blue">🧮</div><div class="card-body"><div class="card-title">크루즈 총비용 계산기</div><div class="card-desc">"가입하고 가면 1인당 얼마 들까?" 궁금할 때</div></div><span class="card-arrow">›</span>');
           c.href="https://kbellalee4808-star.github.io/Cruise-Cal/";c.style.touchAction="manipulation";return c}
         var F=views.first,B=G.book,rw=/^리워드 계산기/,dt=/^언제부터 예약/;
         var spot=find(F,/가격 계산기/)[0]||find(F,rw)[0];
         if(spot)spot.parentNode.insertBefore(total(),spot);
         find(F,/가격 계산기/).forEach(function(a){set(a,null,"여행사 상품 가격과 비교해 보고 싶을 때")});
         var r=find(B,rw)[0];
-        if(r){set(r,"올 리워드 계산기","모은 리워드만으로 갈 수 있는 크루즈가 궁금할 때");r.href="https://kbellalee4808-star.github.io/Reward_cal/";r.parentNode.insertBefore(total(),r.nextSibling)}
+        if(r){set(r,"내 리워드로 얼마짜리 크루즈?","모은 리워드만으로 갈 수 있는 금액과 출발일 (올 리워드 계산기)");r.href="https://kbellalee4808-star.github.io/Reward_cal/";r.parentNode.insertBefore(total(),r.nextSibling)}
         else B.lastChild.insertBefore(total(),B.lastChild.firstChild);
         find(F,rw).concat(find(F,dt),find(B,dt)).forEach(function(a){a.remove()})})();
       ["book","trip","manage"].forEach(function(k){var p=G[k].lastChild,w=el("div","cards");while(p.firstChild)w.appendChild(p.firstChild);p.appendChild(w)});
