@@ -525,6 +525,16 @@ button[disabled]{opacity:.6;cursor:default}
         var j=el("a","card",'<div class="card-icon blue">🇯🇵</div><div class="card-body"><div class="card-title">日本語版 · 紹介リンクの作り方</div><div class="card-desc">일본 파트너용 · 보너스 게임(日本語)도 연결돼 있어요</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
         j.href="https://kbellalee4808-star.github.io/reflink/ja/";j.style.touchAction="manipulation";
         box.appendChild(r);box.appendChild(g);box.appendChild(j);views.partner.insertBefore(box,views.partner.children[1]||null)})();
+      /* 💎 계산기 카드: 이름 정리(날짜/금액) + 크루즈 총비용 계산기 추가 */
+      (function(){
+        var NEW=[[/^언제부터 예약/,"올 리워드 날짜 계산기","리워드만으로 예약 가능한 출발일 (270일 이후)"],[/^리워드 계산기/,"올 리워드 금액 계산기","내 리워드로 예약 가능한 크루즈 금액"]],amt=null;
+        [views.first,G.book].forEach(function(v){[].forEach.call(v.querySelectorAll("a.card"),function(a){NEW.forEach(function(x,i){
+          if(!x[0].test(ttl(a)))return;
+          a.querySelector(".card-title").textContent=x[1];var d=a.querySelector(".card-desc");if(d)d.textContent=x[2];
+          if(i===1&&v===G.book)amt=a})})});
+        var c=el("a","card",'<div class="card-icon blue">🧮</div><div class="card-body"><div class="card-title">크루즈 총비용 계산기</div><div class="card-desc">가입비부터 객실 요금까지 1인당 금액 (항공료 별도)</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
+        c.href="https://kbellalee4808-star.github.io/Cruise-Cal/";c.style.touchAction="manipulation";
+        if(amt)amt.parentNode.insertBefore(c,amt.nextSibling);else G.book.lastChild.insertBefore(c,G.book.lastChild.firstChild)})();
       ["book","trip","manage"].forEach(function(k){var p=G[k].lastChild,w=el("div","cards");while(p.firstChild)w.appendChild(p.firstChild);p.appendChild(w)});
     
       /* 신규 멤버 체크리스트 (이 기기에 저장) */
@@ -836,6 +846,14 @@ button[disabled]{opacity:.6;cursor:default}
         "🎁 이번 달 프로모션 · 인모션 <b>150점</b> 달성 시 <b>무료 크루즈 여행 (2인)</b>"
       ]
     };
+    /* 2027년 1월부터 자동으로 바뀌는 공지 (한국 시간 기준): 제목은 그 달로, 프로모션은 2월까지만 */
+    (function(){
+      var k=new Date(Date.now()+9*3600e3),ym=k.getUTCFullYear()*100+k.getUTCMonth()+1;
+      if(ym<202701)return;
+      CC_NOTICE.title="📢 "+(ym%100)+"월 공지";
+      CC_NOTICE.lines=["🎥 무료 줌 특강 「크루즈, 정말 부자들만 갈까?」 · <b>수시 진행</b>"];
+      if(ym<=202702)CC_NOTICE.lines.push("🎁 프로모션 <small>(2월까지)</small> · 인모션 <b>150점</b> 달성 시 <b>무료 크루즈 여행 (2인)</b>");
+    })();
     /* 🌏 다른 언어 안내 */
     var CC_LANGS=[
       ["中文 (繁體)","https://kbellalee4808-star.github.io/cruise-zh/"],
