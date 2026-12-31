@@ -507,11 +507,11 @@ button[disabled]{opacity:.6;cursor:default}
       [].forEach.call(holder.querySelectorAll(".cards"),function(c){if(!c.children.length)c.remove()});
       while(holder.firstChild)G.start.lastChild.appendChild(holder.firstChild);
       memberParts.premium.forEach(function(n){G.premium.lastChild.appendChild(n)});
-      /* 🛂 디즈니 하선용 입국신고서 · 🏝️ 산후안 포트 가이드 카드 (프리미엄 가이드 비밀번호 칸 안 맨 위) */
+      /* 🛂 디즈니 하선용 입국신고서 · 🏝️ 카리브해 기항지 가이드 카드 (프리미엄 가이드 비밀번호 칸 안 맨 위) */
       (function(){var box=el("div","cards"),d=el("a","card",'<div class="card-icon blue">🛂</div><div class="card-body"><div class="card-title">디즈니 하선용 입국신고서 작성법</div><div class="card-desc">싱가포르로 돌아올 때 · 헷갈리는 칸 정리</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
         d.href="https://kbellalee4808-star.github.io/Disney-Adventure/#sgac";d.style.touchAction="manipulation";
-        var sj=el("a","card",'<div class="card-icon blue">🏝️</div><div class="card-body"><div class="card-title">캐리비안 포트 · 산후안 셀프 여행</div><div class="card-desc">푸에르토리코 · 걸어서 둘러보는 올드 산후안</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
-        sj.href="https://bella-san-juan-port-guide.stirringagate512.chatgpt.site/";sj.style.touchAction="manipulation";
+        var sj=el("a","card",'<div class="card-icon blue">🏝️</div><div class="card-body"><div class="card-title">카리브해 기항지 가이드 · 15곳</div><div class="card-desc">캐리비안 포트 · 산후안, 조지타운, 코즈멜 등 코스와 지도</div></div><span class="card-badge badge-new">NEW</span><span class="card-arrow">›</span>');
+        sj.href="https://kbellalee4808-star.github.io/cruiseclub_global/port-guide.html";sj.style.touchAction="manipulation";
         var prc=G.premium.querySelector("#premium-content"),prl=prc&&(prc.querySelector(".cards")||prc);
         if(prl){prl.insertBefore(sj,prl.firstChild);prl.insertBefore(d,sj)}
         else{box.appendChild(d);box.appendChild(sj);G.premium.lastChild.insertBefore(box,G.premium.lastChild.firstChild)}})();
